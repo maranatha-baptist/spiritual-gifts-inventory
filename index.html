@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Motivational Gifts | Maranatha Baptist Church</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--gold: #C9A84C;
+--gold-light: #E8C97A;
+--gold-dim: #8a6f2e;
+--dark: #0d0d14;
+--dark2: #161622;
+--dark3: #1e1e2e;
+--mid: #2a2a3e;
+--text: #e8e4d8;
+--text-dim: #9993a8;
+--accent: #7B68EE;
+--accent2: #5a52b8;
+--white: #f5f1e8;
+--green: #4caf8a;
+--radius: 16px;
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: var(–dark);
+color: var(–text);
+font-family: ‘Lato’, sans-serif;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* BG texture */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background:
+radial-gradient(ellipse at 20% 10%, rgba(201,168,76,0.08) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 90%, rgba(123,104,238,0.08) 0%, transparent 50%);
+pointer-events: none;
+z-index: 0;
+}
+
+.app {
+position: relative;
+z-index: 1;
+max-width: 600px;
+margin: 0 auto;
+padding: 0 0 60px;
+}
+
+/* ===== SCREENS ===== */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ===== WELCOME SCREEN ===== */
+.welcome-hero {
+padding: 48px 28px 32px;
+text-align: center;
+}
+
+/* ===== CHURCH LOGO ===== */
+.church-logo {
+margin: 0 auto 32px;
+display: inline-block;
+text-align: center;
+}
+
+.logo-symbols {
+display: flex;
+align-items: flex-end;
+justify-content: center;
+gap: 8px;
+line-height: 1;
+margin-bottom: 6px;
+}
+
+.logo-alpha {
+font-size: 72px;
+color: #5b9db5;
+font-family: serif;
+line-height: 1;
+}
+
+.logo-omega {
+font-size: 72px;
+color: #d45f22;
+font-family: serif;
+line-height: 1;
+}
+
+.logo-rule {
+width: 100%;
+height: 4px;
+background: #888;
+border-radius: 2px;
+margin-bottom: 8px;
+}
+
+.logo-name {
+font-family: ‘Lato’, sans-serif;
+font-size: 32px;
+font-weight: 900;
+color: var(–white);
+letter-spacing: -0.5px;
+line-height: 1;
+}
+
+.logo-sub {
+font-size: 13px;
+font-weight: 400;
+color: var(–text-dim);
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-top: 4px;
+}
+
+/* ===== WELCOME TEXT ===== */
+.welcome-hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(24px, 7vw, 34px);
+font-weight: 700;
+line-height: 1.2;
+color: var(–white);
+margin-bottom: 24px;
+letter-spacing: -0.5px;
+}
+
+.welcome-hero h1 span { color: var(–gold); }
+
+.preamble-box {
+background: var(–dark3);
+border: 1px solid rgba(255,255,255,0.07);
+border-radius: var(–radius);
+padding: 20px;
+margin-bottom: 16px;
+text-align: left;
+}
+
+.preamble-text {
+font-size: 14px;
+line-height: 1.7;
+color: var(–text-dim);
+font-weight: 300;
+margin-bottom: 12px;
+}
+
+.preamble-text:last-child { margin-bottom: 0; }
+.preamble-text strong { color: var(–gold); font-weight: 700; }
+
+.instructions-box {
+background: rgba(201,168,76,0.07);
+border: 1px solid rgba(201,168,76,0.25);
+border-radius: var(–radius);
+padding: 18px 20px;
+margin-bottom: 24px;
+text-align: left;
+}
+
+.inst-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 13px;
+font-weight: 600;
+color: var(–gold);
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 10px;
+}
+
+.inst-text {
+font-size: 14px;
+line-height: 1.7;
+color: var(–text);
+font-weight: 300;
+}
+
+.scale-legend {
+background: var(–dark3);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: var(–radius);
+padding: 20px;
+margin: 0 28px 32px;
+text-align: left;
+}
+
+.scale-legend h3 {
+font-family: ‘Playfair Display’, serif;
+color: var(–gold);
+font-size: 13px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 14px;
+}
+
+.scale-item {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 8px;
+}
+
+.scale-badge {
+width: 36px;
+height: 36px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+font-size: 15px;
+flex-shrink: 0;
+}
+
+.scale-badge.s5 { background: rgba(76,175,138,0.2); color: #4caf8a; border: 1.5px solid #4caf8a; }
+.scale-badge.s3 { background: rgba(201,168,76,0.15); color: var(–gold); border: 1.5px solid var(–gold-dim); }
+.scale-badge.s1 { background: rgba(123,104,238,0.15); color: var(–accent); border: 1.5px solid var(–accent2); }
+.scale-badge.s0 { background: rgba(255,100,100,0.1); color: #ff7070; border: 1.5px solid #aa4444; }
+
+.scale-label { font-size: 14px; color: var(–text); font-weight: 300; }
+
+.btn-start {
+display: block;
+width: calc(100% - 56px);
+margin: 0 28px;
+padding: 18px;
+background: linear-gradient(135deg, var(–gold), var(–gold-dim));
+color: var(–dark);
+border: none;
+border-radius: var(–radius);
+font-family: ‘Lato’, sans-serif;
+font-size: 17px;
+font-weight: 700;
+letter-spacing: 0.5px;
+cursor: pointer;
+transition: all 0.2s ease;
+box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+}
+
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.4); }
+.btn-start:active { transform: translateY(0); }
+
+/* ===== QUESTION SCREEN ===== */
+.q-header {
+background: var(–dark2);
+border-bottom: 1px solid rgba(201,168,76,0.15);
+padding: 20px 24px 16px;
+position: sticky;
+top: 0;
+z-index: 10;
+}
+
+.q-header-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 12px;
+}
+
+.q-counter {
+font-family: ‘Playfair Display’, serif;
+font-size: 13px;
+color: var(–gold);
+font-weight: 600;
+letter-spacing: 1px;
+}
+
+.progress-track {
+height: 4px;
+background: rgba(255,255,255,0.08);
+border-radius: 2px;
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–gold-dim), var(–gold));
+border-radius: 2px;
+transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.q-body {
+padding: 32px 24px 24px;
+}
+
+.q-text {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(17px, 4.5vw, 21px);
+line-height: 1.55;
+color: var(–white);
+margin-bottom: 36px;
+font-weight: 400;
+}
+
+.options-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 10px;
+margin-bottom: 32px;
+}
+
+.option-btn {
+aspect-ratio: 1;
+border-radius: 14px;
+border: 2px solid rgba(255,255,255,0.1);
+background: var(–dark3);
+cursor: pointer;
+transition: all 0.15s ease;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 4px;
+padding: 8px 4px;
+-webkit-tap-highlight-color: transparent;
+}
+
+.option-btn .opt-val {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+font-weight: 700;
+color: var(–text-dim);
+transition: color 0.15s;
+}
+
+.option-btn .opt-label {
+font-size: 9px;
+font-weight: 700;
+letter-spacing: 0.5px;
+text-transform: uppercase;
+color: var(–text-dim);
+text-align: center;
+line-height: 1.2;
+transition: color 0.15s;
+}
+
+.option-btn:hover {
+border-color: rgba(201,168,76,0.4);
+transform: scale(1.04);
+}
+
+.option-btn.selected-5 { background: rgba(76,175,138,0.18); border-color: #4caf8a; }
+.option-btn.selected-5 .opt-val, .option-btn.selected-5 .opt-label { color: #4caf8a; }
+
+.option-btn.selected-3 { background: rgba(201,168,76,0.18); border-color: var(–gold); }
+.option-btn.selected-3 .opt-val, .option-btn.selected-3 .opt-label { color: var(–gold); }
+
+.option-btn.selected-1 { background: rgba(123,104,238,0.18); border-color: var(–accent); }
+.option-btn.selected-1 .opt-val, .option-btn.selected-1 .opt-label { color: var(–accent); }
+
+.option-btn.selected-0 { background: rgba(255,100,100,0.12); border-color: #ff7070; }
+.option-btn.selected-0 .opt-val, .option-btn.selected-0 .opt-label { color: #ff7070; }
+
+.nav-btns {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+
+.btn-prev {
+padding: 16px;
+background: var(–dark3);
+border: 1px solid rgba(255,255,255,0.1);
+color: var(–text-dim);
+border-radius: var(–radius);
+font-family: ‘Lato’, sans-serif;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.15s;
+}
+.btn-prev:hover { border-color: rgba(255,255,255,0.25); color: var(–text); }
+
+.btn-next {
+padding: 16px;
+background: linear-gradient(135deg, var(–gold), var(–gold-dim));
+color: var(–dark);
+border: none;
+border-radius: var(–radius);
+font-family: ‘Lato’, sans-serif;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.2s ease;
+opacity: 0.4;
+pointer-events: none;
+}
+.btn-next.enabled { opacity: 1; pointer-events: all; }
+.btn-next.enabled:hover { box-shadow: 0 4px 20px rgba(201,168,76,0.35); }
+
+/* ===== RESULTS SCREEN ===== */
+.results-hero {
+padding: 48px 24px 0;
+text-align: center;
+}
+
+.results-hero .trophy {
+font-size: 56px;
+margin-bottom: 16px;
+display: block;
+filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+animation: floatTrophy 3s ease-in-out infinite;
+}
+
+@keyframes floatTrophy {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-8px); }
+}
+
+.results-hero h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(24px, 6vw, 32px);
+color: var(–white);
+margin-bottom: 8px;
+}
+
+.results-hero p {
+color: var(–text-dim);
+font-size: 15px;
+font-weight: 300;
+margin-bottom: 36px;
+}
+
+.results-section {
+padding: 0 24px;
+margin-bottom: 28px;
+}
+
+.results-section h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 14px;
+font-weight: 600;
+color: var(–gold);
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 16px;
+padding-bottom: 8px;
+border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+
+/* Bar chart */
+.bars-container {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.bar-row {
+display: flex;
+align-items: center;
+gap: 12px;
+animation: slideInBar 0.5s ease forwards;
+opacity: 0;
+}
+
+@keyframes slideInBar {
+from { opacity: 0; transform: translateX(-20px); }
+to { opacity: 1; transform: translateX(0); }
+}
+
+.bar-label {
+width: 110px;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 0.5px;
+text-transform: uppercase;
+color: var(–text);
+text-align: right;
+flex-shrink: 0;
+}
+
+.bar-track {
+flex: 1;
+height: 36px;
+background: rgba(255,255,255,0.05);
+border-radius: 8px;
+overflow: hidden;
+position: relative;
+}
+
+.bar-fill {
+height: 100%;
+border-radius: 8px;
+transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+width: 0;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: flex-end;
+padding-right: 10px;
+}
+
+.bar-fill span {
+font-size: 13px;
+font-weight: 700;
+color: rgba(0,0,0,0.7);
+white-space: nowrap;
+}
+
+.bar-fill.top-gift {
+background: linear-gradient(90deg, var(–gold-dim), var(–gold));
+box-shadow: 0 0 16px rgba(201,168,76,0.3);
+}
+
+.bar-fill.c1 { background: linear-gradient(90deg, #3a7a5e, #4caf8a); }
+.bar-fill.c2 { background: linear-gradient(90deg, #2a4a7a, #4a7aff); }
+.bar-fill.c3 { background: linear-gradient(90deg, #6a2a6a, #b04ab0); }
+.bar-fill.c4 { background: linear-gradient(90deg, #7a5a2a, #c9a84c); }
+.bar-fill.c5 { background: linear-gradient(90deg, #2a5a6a, #4ab0c9); }
+.bar-fill.c6 { background: linear-gradient(90deg, #5a3a2a, #c97a4c); }
+.bar-fill.c7 { background: linear-gradient(90deg, #4a2a5a, #8a4ab0); }
+
+/* Top gifts cards */
+.top-gifts {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 4px;
+}
+
+.gift-card {
+background: var(–dark3);
+border-radius: var(–radius);
+padding: 20px 16px;
+text-align: center;
+border: 1px solid rgba(201,168,76,0.15);
+position: relative;
+overflow: hidden;
+animation: popIn 0.4s ease forwards;
+opacity: 0;
+}
+
+@keyframes popIn {
+from { opacity: 0; transform: scale(0.9); }
+to { opacity: 1; transform: scale(1); }
+}
+
+.gift-card.rank1 {
+grid-column: 1 / -1;
+border-color: rgba(201,168,76,0.4);
+background: linear-gradient(135deg, rgba(201,168,76,0.08), var(–dark3));
+}
+
+.gift-card .rank-badge {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+background: var(–mid);
+font-size: 13px;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 10px;
+color: var(–text-dim);
+}
+
+.gift-card.rank1 .rank-badge {
+background: linear-gradient(135deg, var(–gold-dim), var(–gold));
+color: var(–dark);
+font-size: 16px;
+width: 36px;
+height: 36px;
+}
+
+.gift-card .gift-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 15px;
+font-weight: 600;
+color: var(–white);
+margin-bottom: 6px;
+}
+
+.gift-card.rank1 .gift-name { font-size: 20px; }
+
+.gift-card .gift-score {
+font-size: 13px;
+font-weight: 700;
+color: var(–gold);
+}
+
+/* Descriptions */
+.gift-desc-list {
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.desc-card {
+background: var(–dark3);
+border-radius: var(–radius);
+padding: 16px;
+border-left: 3px solid var(–gold-dim);
+animation: fadeIn 0.4s ease forwards;
+opacity: 0;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+.desc-card h4 {
+font-family: ‘Playfair Display’, serif;
+font-size: 15px;
+color: var(–gold);
+margin-bottom: 6px;
+font-weight: 600;
+}
+
+.desc-card p {
+font-size: 13px;
+color: var(–text-dim);
+line-height: 1.6;
+font-weight: 300;
+}
+
+/* Max score display */
+.score-note {
+text-align: center;
+font-size: 12px;
+color: var(–text-dim);
+margin-top: 8px;
+font-weight: 300;
+}
+
+/* Retake button */
+.btn-retake {
+display: block;
+width: calc(100% - 48px);
+margin: 8px 24px 0;
+padding: 16px;
+background: var(–dark3);
+border: 1px solid rgba(255,255,255,0.12);
+color: var(–text-dim);
+border-radius: var(–radius);
+font-family: ‘Lato’, sans-serif;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.15s;
+text-align: center;
+}
+.btn-retake:hover { border-color: rgba(255,255,255,0.25); color: var(–text); }
+
+/* answered dots strip */
+.dots-strip {
+display: flex;
+flex-wrap: wrap;
+gap: 4px;
+padding: 12px 24px;
+justify-content: center;
+}
+
+.dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: rgba(255,255,255,0.08);
+transition: background 0.2s;
+}
+
+.dot.answered { background: var(–gold-dim); }
+.dot.current { background: var(–gold); box-shadow: 0 0 6px rgba(201,168,76,0.6); }
+
+/* Toast */
+.toast {
+position: fixed;
+bottom: 24px;
+left: 50%;
+transform: translateX(-50%) translateY(80px);
+background: var(–dark3);
+border: 1px solid rgba(201,168,76,0.3);
+color: var(–text);
+padding: 12px 24px;
+border-radius: 30px;
+font-size: 14px;
+font-weight: 400;
+z-index: 100;
+transition: transform 0.3s ease;
+white-space: nowrap;
+max-width: 90vw;
+text-overflow: ellipsis;
+overflow: hidden;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- WELCOME SCREEN -->
+
+<div class="screen active" id="screen-welcome">
+<div class="welcome-hero">
+<!-- Maranatha Logo -->
+<div class="church-logo">
+<div class="logo-symbols">
+<span class="logo-alpha">α</span>
+<span class="logo-omega">Ω</span>
+</div>
+<div class="logo-rule"></div>
+<div class="logo-name">maranatha</div>
+<div class="logo-sub">Baptist Church</div>
+</div>
+
+```
+<h1>Discover Your<br><span>Motivational Gifts</span></h1>
+
+<div class="preamble-box">
+<p class="preamble-text">This questionnaire is based on the premise that the seven spiritual gifts mentioned in <strong>Romans 12:6–8</strong> (Prophecy, Serving, Teaching, Exhortation, Giving, Administration, Mercy) describe seven different temperament styles. These strongly influence the way we relate to people and how we may find the greatest fulfillment in serving the Lord.</p>
+<p class="preamble-text">This analysis assumes that God gives to every Christian one of these seven motivational gifts as a major tendency. He may also give one or two other motivational gifts as secondary preferences. As we discover our strongest motivational gifts, we begin to understand more fully our strengths and weaknesses, and sense our need to depend on other Christians to complement our ministry. We will also discover the areas of ministry where we may find our greatest fulfillment working for the Lord.</p>
+<p class="preamble-text">It is important to realize that no two individuals have an identical style of ministry. This questionnaire is intended only as one means of helping you discover your own gifts. Avoid applying the characteristics too rigidly. This questionnaire should not be used alone, but only in the context of a group dealing with spiritual gifts where there is opportunity for discussion, group interaction, and affirmation.</p>
+</div>
+
+<div class="instructions-box">
+<h3 class="inst-title">Instructions</h3>
+<p class="inst-text">Read through the list of seventy statements and select the answer which is most appropriate for you. Do not ponder at length over any one question — be as realistic as you can, answering not as you would like to be, but as you are at this stage in your life.</p>
+</div>
+</div>
+
+<div class="scale-legend">
+<h3>Rating Scale</h3>
+<div class="scale-item"><div class="scale-badge s5">5</div><span class="scale-label">Usually True</span></div>
+<div class="scale-item"><div class="scale-badge s3">3</div><span class="scale-label">Sometimes True — about 50% of the time</span></div>
+<div class="scale-item"><div class="scale-badge s1">1</div><span class="scale-label">Seldom True — about 25% of the time</span></div>
+<div class="scale-item"><div class="scale-badge s0">0</div><span class="scale-label">Rarely True</span></div>
+</div>
+<button class="btn-start" onclick="startTest()">Begin Assessment →</button>
+```
+
+</div>
+
+<!-- QUESTION SCREEN -->
+
+<div class="screen" id="screen-question">
+<div class="q-header">
+<div class="q-header-top">
+<span class="q-counter" id="q-counter">Question 1 of 70</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="progress-fill" style="width:0%"></div>
+</div>
+</div>
+
+```
+<div class="dots-strip" id="dots-strip"></div>
+
+<div class="q-body">
+<p class="q-text" id="q-text">Question text here</p>
+<div class="options-grid">
+<button class="option-btn" onclick="selectAnswer(5)">
+<span class="opt-val">5</span>
+<span class="opt-label">Usually</span>
+</button>
+<button class="option-btn" onclick="selectAnswer(3)">
+<span class="opt-val">3</span>
+<span class="opt-label">Sometimes</span>
+</button>
+<button class="option-btn" onclick="selectAnswer(1)">
+<span class="opt-val">1</span>
+<span class="opt-label">Seldom</span>
+</button>
+<button class="option-btn" onclick="selectAnswer(0)">
+<span class="opt-val">0</span>
+<span class="opt-label">Rarely</span>
+</button>
+</div>
+<div class="nav-btns">
+<button class="btn-prev" onclick="prevQuestion()">← Back</button>
+<button class="btn-next" id="btn-next" onclick="nextQuestion()">Next →</button>
+</div>
+</div>
+```
+
+</div>
+
+<!-- RESULTS SCREEN -->
+
+<div class="screen" id="screen-results">
+<div class="results-hero">
+<span class="trophy">✨</span>
+<h2>Your Motivational Gifts</h2>
+<p>Maranatha Baptist Church · Based on Romans 12:6–8</p>
+</div>
+
+```
+<div class="results-section">
+<h3>Top Gifts</h3>
+<div class="top-gifts" id="top-gifts-cards"></div>
+</div>
+
+<div class="results-section">
+<h3>All Categories</h3>
+<div class="bars-container" id="bars-container"></div>
+<p class="score-note">Maximum score per gift: 50</p>
+</div>
+
+<div class="results-section" id="desc-section">
+<h3>About Your Top Gifts</h3>
+<div class="gift-desc-list" id="gift-desc-list"></div>
+</div>
+
+<button class="btn-retake" onclick="retakeTest()">↺ Retake Assessment</button>
+<div style="height:24px"></div>
+```
+
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+{n:1, text:"I like to think of ways to help others who are suffering physically, emotionally, and spiritually.", cat:0},
+{n:2, text:"I enjoy spending time in intense study and research of the Bible.", cat:1},
+{n:3, text:"I feel people should say what they mean, and mean what they say about God's truth even though it may hurt the feelings of the listeners.", cat:2},
+{n:4, text:"I give more than the biblical tithe to the Lord's work.", cat:3},
+{n:5, text:"I enjoy responsibilities which involve helping other Christians grow spiritually.", cat:4},
+{n:6, text:"I enjoy doing small tasks that need to be done, without being asked to do them.", cat:5},
+{n:7, text:"I like to take a project, break it down into various parts, and systematically organize a plan to accomplish the final goal.", cat:6},
+{n:8, text:"I find it very difficult to discipline others unless I am really convinced it will help them.", cat:0},
+{n:9, text:"In studying the Bible, I like to study the passage in context and find what it meant to the writer before trying to apply it to myself.", cat:1},
+{n:10, text:"When situations are not right, I feel an urge to speak up about them in order to correct them.", cat:2},
+{n:11, text:"When I hear of someone in need, I think of the amount of money I can give to help them.", cat:3},
+{n:12, text:"I am a possibility thinker, believing that all things are possible with God.", cat:4},
+{n:13, text:"I would rather do a task myself than work with a group or committee to get it done.", cat:5},
+{n:14, text:"If a project needs to be done and no one is in charge, I like to volunteer to get it organized.", cat:6},
+{n:15, text:"I can sense immediately whether the person I am talking to is hurting, or is really happy.", cat:0},
+{n:16, text:"I organize my thoughts in a systematic way after careful research and study.", cat:1},
+{n:17, text:"I have the unique ability to discern deception, dishonesty, and compromise in the motives and actions of others.", cat:2},
+{n:18, text:"I prefer to give to the work of the Lord amounts suggested by the Lord rather than have others suggest how much I should give.", cat:3},
+{n:19, text:"I have the ability to help people see how their trials and difficulties can be opportunities for spiritual growth.", cat:4},
+{n:20, text:"I would rather do a number of short-range immediate tasks than do one long-range task taking a year or more.", cat:5},
+{n:21, text:"I have the ability to see overall goals and the \"finished picture\" of a project, when others may see only the various pieces.", cat:6},
+{n:22, text:"I will go to almost any length to avoid hurting the feelings of others.", cat:0},
+{n:23, text:"I like to see things prepared and taught in a systematic, factual way rather than having people share just personal experiences.", cat:1},
+{n:24, text:"Injustice, dishonesty, and unrighteousness in the church and community bother me enough that I am willing to speak up even though some may be offended.", cat:2},
+{n:25, text:"When I feel led by the Lord to give, I give generously without thinking of the sacrifice this may involve.", cat:3},
+{n:26, text:"I would rather talk with someone about their personal problems and share with them practical help from the Bible than send them to someone else.", cat:4},
+{n:27, text:"I find it difficult to say \"no\" when I see something practical which can be done to help someone in need.", cat:5},
+{n:28, text:"I would rather train others to do various tasks than do everything myself.", cat:6},
+{n:29, text:"I like to speak kind, comforting, reassuring words to others and I am hurt when I hear others speak harshly.", cat:0},
+{n:30, text:"I enjoy communicating biblical truths to others and seeing long-range growth in knowledge of the Christian faith.", cat:1},
+{n:31, text:"I have a desire to share with others messages I believe are from God which can correct, encourage, and comfort them.", cat:2},
+{n:32, text:"I enjoy making my home available for entertaining overnight guests who are involved in God's work.", cat:3},
+{n:33, text:"I enjoy meeting regularly over a period of time with individuals to help them grow spiritually.", cat:4},
+{n:34, text:"I enjoy serving the needs of others in order to free them for more important work for the Lord.", cat:5},
+{n:35, text:"I have the ability to organize people, resources, plans and timetables in order to accomplish the Lord's work efficiently.", cat:6},
+{n:36, text:"When others are hurting or in pain, I can feel for them, even to the point of becoming emotionally involved.", cat:0},
+{n:37, text:"I have the ability to explain difficult issues, after giving them much thought and study.", cat:1},
+{n:38, text:"I am able to communicate my thoughts directly and frankly to close friends, even though they may disagree with me.", cat:2},
+{n:39, text:"I think it is sinful if a person fails to manage his/her financial assets well.", cat:3},
+{n:40, text:"I enjoy teaching and sharing with others, especially when I can apply the Bible to daily life.", cat:4},
+{n:41, text:"I enjoy doing routine tasks to help others, even though the tasks seem menial.", cat:5},
+{n:42, text:"I feel comfortable delegating responsibilities to others and directing a plan through to completion.", cat:6},
+{n:43, text:"I am primarily attracted to people who express tenderness and kindness.", cat:0},
+{n:44, text:"I enjoy researching answers to difficult questions.", cat:1},
+{n:45, text:"When I fail to live up to the standards of Christian living which I feel are important, I become very discouraged with myself.", cat:2},
+{n:46, text:"I really enjoy giving money and other material resources to Christian causes.", cat:3},
+{n:47, text:"When sharing Christian truth, I enjoy illustrating it with personal examples to make it more practical.", cat:4},
+{n:48, text:"I need reassurance that what I do to help other people is appreciated.", cat:5},
+{n:49, text:"I am able with discipline to work under pressure and accomplish things, as long as I know my goals and objectives.", cat:6},
+{n:50, text:"I feel deep compassion and understanding for those with spiritual and emotional needs.", cat:0},
+{n:51, text:"The meaning of words and how people use them is important to me.", cat:1},
+{n:52, text:"I speak up about what I believe is right and wrong, regardless of whether others agree or not.", cat:2},
+{n:53, text:"I receive special joy in encouraging others to be more generous in their giving.", cat:3},
+{n:54, text:"I enjoy sharing the practical teaching of Scripture as it relates to the personal and emotional problems of people.", cat:4},
+{n:55, text:"When I provide things for others, I would rather give them something I made myself than something I bought.", cat:5},
+{n:56, text:"In a leadership position, I feel more joy than frustration or burden.", cat:6},
+{n:57, text:"I like to be involved in alleviating the sufferings of others.", cat:0},
+{n:58, text:"When I hear a message I like, I check out the facts and details if I am uncertain rather than accept the speaker's word without question.", cat:1},
+{n:59, text:"When I sense the problems and needs of the world, I am burdened to spend long periods of time in intercessory prayer.", cat:2},
+{n:60, text:"When I give money or other tangible help to others, I like to do it anonymously.", cat:3},
+{n:61, text:"I like to simplify complex issues into practical steps to help people grow spiritually.", cat:4},
+{n:62, text:"I am a \"now\" person, and when I see a need, I want to meet it right away rather than wait for a more convenient time.", cat:5},
+{n:63, text:"I enjoy being responsible for the success of the organization or group of which I am a part.", cat:6},
+{n:64, text:"I avoid leadership positions where I will have to carry out decisions which may hurt the feelings of some people.", cat:0},
+{n:65, text:"I enjoy devoting great amounts of time to studying the Bible to learn new truth.", cat:1},
+{n:66, text:"When I share God's truth with others, I need to see that this brings about the change that God desires in them.", cat:2},
+{n:67, text:"I enjoy living at a lower standard of living than necessary in order to have more to give to the Lord's work.", cat:3},
+{n:68, text:"I like to share with others the confidence that in spite of outward circumstances, trials, and set-backs, God always keeps His promises.", cat:4},
+{n:69, text:"When I hear of some practical need that someone has, I am willing to volunteer to help meet it.", cat:5},
+{n:70, text:"I am willing to endure the misunderstanding and reaction of others when working on a plan, because I know the end results of what I am seeking to accomplish.", cat:6},
+];
+
+const CATEGORIES = [
+{ name: "Mercy", desc: "The special ability that God gives to certain members of the Body of Christ to feel genuine empathy and compassion for individuals, both Christian and non-Christian, who suffer distressing physical, mental, or emotional problems, and to translate that compassion into cheerfully done deeds that reflect Christ's love and alleviate the suffering. Feel the hurt of others and genuinely express sympathy and provide comfort for those people." },
+{ name: "Teaching", desc: "The special ability that God gives to certain members of the Body of Christ to communicate information relevant to the health and ministry of the Body and its members in such a way that others will learn. Communicate Biblical truths in a manner through which others can learn and understand these Biblical truths." },
+{ name: "Prophecy", desc: "The special ability that God gives to certain members of the Body of Christ to receive and communicate God's Word to His people. Proclaim the Word of God boldly and with confidence." },
+{ name: "Giving", desc: "The special ability that God gives to certain members of the Body of Christ to contribute their material resources to the work of the Lord liberally and cheerfully, above and beyond the tithes and offerings expected of all believers. Give possessions and finances above a tithe to God's work with a cheerful and willing spirit." },
+{ name: "Exhortation", desc: "The special ability that God gives to certain members of the Body of Christ to minister words of comfort, consolation, encouragement, and counsel to other members of the Body in such a way that they feel helped and healed. Encourage and console the distressed and provide positive and practical steps for others to follow." },
+{ name: "Service/Helps", desc: "The special ability that God gives to certain members of the Body of Christ to invest the talents they have in the life and ministry of other members of the Body, thus enabling those others to increase the effectiveness of their own spiritual gifts. They recognize needs and have a unique ability to meet those needs. Identify, assist, and support ministries within the Body thereby allowing those ministries to effectively accomplish their desired results." },
+{ name: "Administration", desc: "The special ability that God gives to certain members of the Body of Christ to understand clearly the immediate and long-range goals of a particular unit of the Body and to devise and execute effective plans for the accomplishment of those goals. Steer God's people into effective channels of service by understanding the resources needed to accomplish goals and plans." },
+];
+
+const CAT_COLORS = ['c1','c2','c3','c4','c5','c6','c7'];
+
+let answers = new Array(70).fill(null);
+let currentQ = 0;
+
+function showScreen(id) {
+document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+document.getElementById('screen-' + id).classList.add('active');
+window.scrollTo(0, 0);
+}
+
+function startTest() {
+buildDots();
+renderQuestion();
+showScreen('question');
+}
+
+function buildDots() {
+const strip = document.getElementById('dots-strip');
+strip.innerHTML = '';
+for (let i = 0; i < 70; i++) {
+const dot = document.createElement('div');
+dot.className = 'dot';
+dot.id = 'dot-' + i;
+strip.appendChild(dot);
+}
+}
+
+function updateDots() {
+for (let i = 0; i < 70; i++) {
+const dot = document.getElementById('dot-' + i);
+if (!dot) continue;
+dot.className = 'dot';
+if (i === currentQ) dot.classList.add('current');
+else if (answers[i] !== null) dot.classList.add('answered');
+}
+}
+
+function renderQuestion() {
+const q = QUESTIONS[currentQ];
+document.getElementById('q-counter').textContent = `Question ${currentQ + 1} of 70`;
+document.getElementById('q-text').textContent = q.text;
+
+const fill = ((currentQ) / 70) * 100;
+document.getElementById('progress-fill').style.width = fill + '%';
+
+// Reset option buttons
+const opts = document.querySelectorAll('.option-btn');
+opts.forEach(b => b.className = 'option-btn');
+
+// Restore selection
+const saved = answers[currentQ];
+if (saved !== null) {
+highlightOption(saved);
+enableNext(true);
+} else {
+enableNext(false);
+}
+
+// Prev button
+const prevBtn = document.querySelector('.btn-prev');
+prevBtn.style.opacity = currentQ === 0 ? '0.3' : '1';
+prevBtn.style.pointerEvents = currentQ === 0 ? 'none' : 'all';
+
+updateDots();
+}
+
+function highlightOption(val) {
+const opts = document.querySelectorAll('.option-btn');
+const map = {5:0, 3:1, 1:2, 0:3};
+opts.forEach(b => b.className = 'option-btn');
+if (map[val] !== undefined) {
+opts[map[val]].classList.add('selected-' + val);
+}
+}
+
+function enableNext(on) {
+const btn = document.getElementById('btn-next');
+if (on) btn.classList.add('enabled');
+else btn.classList.remove('enabled');
+btn.textContent = currentQ === 69 ? 'See Results ✦' : 'Next →';
+}
+
+function selectAnswer(val) {
+answers[currentQ] = val;
+highlightOption(val);
+enableNext(true);
+}
+
+function nextQuestion() {
+if (answers[currentQ] === null) {
+showToast('Please select a response first');
+return;
+}
+if (currentQ === 69) {
+showResults();
+return;
+}
+currentQ++;
+renderQuestion();
+}
+
+function prevQuestion() {
+if (currentQ === 0) return;
+currentQ--;
+renderQuestion();
+}
+
+
+
+function computeScores() {
+const scores = [0, 0, 0, 0, 0, 0, 0];
+for (let i = 0; i < 70; i++) {
+const val = answers[i] !== null ? answers[i] : 0;
+const cat = QUESTIONS[i].cat;
+scores[cat] += val;
+}
+return scores;
+}
+
+function showResults() {
+const unanswered = answers.filter(a => a === null).length;
+if (unanswered > 0) {
+showToast(`${unanswered} question${unanswered > 1 ? 's' : ''} unanswered — counted as 0`);
+}
+
+const scores = computeScores();
+const maxScore = 50;
+
+// Sort for ranking
+const ranked = scores.map((s, i) => ({ score: s, cat: i }))
+.sort((a, b) => b.score - a.score);
+
+// Top gifts cards
+const topContainer = document.getElementById('top-gifts-cards');
+topContainer.innerHTML = '';
+ranked.slice(0, 3).forEach((r, idx) => {
+const card = document.createElement('div');
+card.className = 'gift-card' + (idx === 0 ? ' rank1' : '');
+card.style.animationDelay = (idx * 0.1) + 's';
+card.innerHTML = `
+<div class="rank-badge">${idx === 0 ? '🏆' : '#' + (idx+1)}</div>
+<div class="gift-name">${CATEGORIES[r.cat].name}</div>
+<div class="gift-score">${r.score} / ${maxScore}</div>
+`;
+topContainer.appendChild(card);
+});
+
+// Bar chart — sorted descending
+const barsContainer = document.getElementById('bars-container');
+barsContainer.innerHTML = '';
+ranked.forEach((r, idx) => {
+const pct = (r.score / maxScore) * 100;
+const row = document.createElement('div');
+row.className = 'bar-row';
+row.style.animationDelay = (idx * 0.08) + 's';
+row.innerHTML = `
+<div class="bar-label">${CATEGORIES[r.cat].name}</div>
+<div class="bar-track">
+<div class="bar-fill ${idx === 0 ? 'top-gift' : CAT_COLORS[r.cat]}" id="bar-${r.cat}" style="width:0%">
+<span>${r.score}</span>
+</div>
+</div>
+`;
+barsContainer.appendChild(row);
+});
+
+// Descriptions for top 3
+const descList = document.getElementById('gift-desc-list');
+descList.innerHTML = '';
+ranked.slice(0, 3).forEach((r, idx) => {
+const card = document.createElement('div');
+card.className = 'desc-card';
+card.style.animationDelay = (idx * 0.12) + 's';
+card.style.borderLeftColor = idx === 0 ? 'var(--gold)' : 'var(--gold-dim)';
+card.innerHTML = `<h4>${CATEGORIES[r.cat].name}</h4><p>${CATEGORIES[r.cat].desc}</p>`;
+descList.appendChild(card);
+});
+
+showScreen('results');
+
+// Animate bars after paint
+setTimeout(() => {
+ranked.forEach(r => {
+const pct = (r.score / maxScore) * 100;
+const bar = document.getElementById('bar-' + r.cat);
+if (bar) bar.style.width = Math.max(pct, 2) + '%';
+});
+}, 150);
+}
+
+function retakeTest() {
+answers = new Array(70).fill(null);
+currentQ = 0;
+buildDots();
+renderQuestion();
+showScreen('question');
+}
+
+function showToast(msg) {
+const toast = document.getElementById('toast');
+toast.textContent = msg;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 2800);
+}
+</script>
+
+</body>
+</html>
